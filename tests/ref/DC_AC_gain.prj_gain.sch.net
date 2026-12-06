@@ -14,7 +14,7 @@ MOSFET:T7 _net1 _net7 _net9 _net9 Type="pfet" Vt0="-1.0 V" Kp="2e-5" Gamma="0.0"
 Idc:I1 _net6 _net9 I="5 uA"
 .Def:End
 
-Vac:V4 Input gnd U="1 uV" f="2 kHz" Phase="0" Theta="0"
+Vac:V4 Input gnd U="1e-6" f="2e3" Phase="0" Theta="0"
 R:R2 Output _net0 R="50k" Temp="26.85" Tc1="0.0" Tc2="0.0" Tnom="26.85"
 R:R1 gnd Output R="100k" Temp="26.85" Tc1="0.0" Tc2="0.0" Tnom="26.85"
 Vdc:V3 _net1 gnd U="2.5 V"

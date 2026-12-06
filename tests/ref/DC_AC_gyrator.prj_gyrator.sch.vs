@@ -17,7 +17,7 @@
     wire n_120_160;
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=120, S0_y1=320 *) GND #() \*  ( n_120_320 );
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1", S0_x1=120, S0_y1=260, S0_x2=120, S0_y2=320 *) Vdc #(.U(10 V)) V1 ( n_120_260, n_120_320 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=120, S0_y1=200, S0_x2=120, S0_y2=260 *) Vac #(.U(1 V),.f(1 GHz),.Phase(0),.Theta(0)) V2 ( n_120_200, n_120_260 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=120, S0_y1=200, S0_x2=120, S0_y2=260 *) Vac #(.U(1),.f(1e9),.Phase(0),.Theta(0)) V2 ( n_120_200, n_120_260 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=570, S0_y1=320 *) GND #() \*  ( n_570_320 );
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="100000", S0_x1=570, S0_y1=320, S0_x2=570, S0_y2=260 *) R #(.R(1000 Ohm),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) Load ( n_570_320, n_570_260 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="000000000", S0_x=190, S0_y=350 *) \.DC  #(.Temp(26.85),.reltol(0.001),.abstol(1 pA),.vntol(1 uV),.saveOPs(no),.MaxIter(150),.saveAll(no),.convHelper(none),.Solver(CroutLU)) DC1 (  );
