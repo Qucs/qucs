@@ -35,8 +35,8 @@
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="100000", S0_x1=300, S0_y1=100, S0_x2=300, S0_y2=40 *) R #(.R(10k),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R1 ( n_300_100, n_300_40 );
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="100000", S0_x1=420, S0_y1=100, S0_x2=420, S0_y2=40 *) R #(.R(10k),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R2 ( n_420_100, n_420_40 );
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1", S0_x1=540, S0_y1=40, S0_x2=540, S0_y2=100 *) Vdc #(.U(5 V)) V1 ( n_540_40, n_540_100 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1100", S0_x1=280, S0_y1=300, S0_x2=280, S0_y2=360 *) Vac #(.U(0.2 V),.f(1 MHz),.Phase(0),.Theta(0)) RF ( n_280_300, n_280_360 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1100", S0_x1=180, S0_y1=180, S0_x2=180, S0_y2=240 *) Vac #(.U(3 V),.f(10 MHz),.Phase(0),.Theta(0)) LO ( n_180_180, n_180_240 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1100", S0_x1=280, S0_y1=300, S0_x2=280, S0_y2=360 *) Vac #(.U(0.2),.f(1e6),.Phase(0),.Theta(0)) RF ( n_280_300, n_280_360 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1100", S0_x1=180, S0_y1=180, S0_x2=180, S0_y2=240 *) Vac #(.U(3),.f(10e6),.Phase(0),.Theta(0)) LO ( n_180_180, n_180_240 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=360, S0_y1=360 *) GND #() \*  ( n_360_360 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=540, S0_y1=100 *) GND #() \*  ( n_540_100 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="00000000000000000000000000000000000000000000", S0_x1=330, S0_y1=290, S0_x2=360, S0_y2=260, S0_x3=360, S0_y3=320 *) _MOSFET #(.Type(nfet),.Vt0(-1.0 V),.Kp(2e-5),.Gamma(0.0),.Phi(0.6 V),.Lambda(0.0),.Rd(0.0 Ohm),.Rs(0.0 Ohm),.Rg(0.0 Ohm),.Is(1e-14 A),.N(1.0),.W(1 um),.L(1 um),.Ld(0.0),.Tox(0.1 um),.Cgso(0.0),.Cgdo(0.0),.Cgbo(0.0),.Cbd(0.0 F),.Cbs(0.0 F),.Pb(0.8 V),.Mj(0.5),.Fc(0.5),.Cjsw(0.0),.Mjsw(0.33),.Tt(0.0 ps),.Nsub(0.0),.Nss(0.0),.Tpg(1),.Uo(600.0),.Rsh(0.0),.Nrd(1),.Nrs(1),.Cj(0.0),.Js(0.0),.Ad(0.0),.As(0.0),.Pd(0.0 m),.Ps(0.0 m),.Kf(0.0),.Af(1.0),.Ffe(1.0),.Temp(26.85),.Tnom(26.85)) T3 ( n_330_290, n_360_260, n_360_320 );

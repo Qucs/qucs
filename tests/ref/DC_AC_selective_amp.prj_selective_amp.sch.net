@@ -9,7 +9,7 @@ BJT:T1 Input Output _net1 Output Type="npn" Is="1e-16" Nf="1" Nr="1" Ikf="0" Ikr
 C:C1 Output _net0 C="1.5n" V=""
 R:R4 Output _net0 R="100k" Temp="26.85" Tc1="0.0" Tc2="0.0" Tnom="26.85"
 L:L1 Output _net0 L="80u" I=""
-Vac:V2 _net2 gnd U="1 uV" f="1 GHz" Phase="0" Theta="0"
+Vac:V2 _net2 gnd U="1e-6" f="1e9" Phase="0" Theta="0"
 C:C2 gnd _net1 C="100n" V=""
 Vdc:V1 _net0 gnd U="12 V"
 .AC:AC1 Type="log" Start="300 kHz" Stop="800 kHz" Points="100" Noise="no"

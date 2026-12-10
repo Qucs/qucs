@@ -25,8 +25,8 @@
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="100", S0_x1=380, S0_y1=250, S0_x2=380, S0_y2=190 *) C #(.C(39.01pF),.V()) C2 ( n_380_250, n_380_190 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=380, S0_y1=250 *) GND #() \*  ( n_380_250 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=60, S0_y1=250 *) GND #() \*  ( n_60_250 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=60, S0_y1=170, S0_x2=60, S0_y2=230 *) Vac #(.U(1 V),.f(1 GHz),.Phase(0),.Theta(0)) V1 ( n_60_170, n_60_230 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=550, S0_y1=170, S0_x2=550, S0_y2=230 *) Vac #(.U(0 V),.f(1 GHz),.Phase(0),.Theta(0)) V2 ( n_550_170, n_550_230 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=60, S0_y1=170, S0_x2=60, S0_y2=230 *) Vac #(.U(1),.f(1e9),.Phase(0),.Theta(0)) V1 ( n_60_170, n_60_230 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=550, S0_y1=170, S0_x2=550, S0_y2=230 *) Vac #(.U(0),.f(1e9),.Phase(0),.Theta(0)) V2 ( n_550_170, n_550_230 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=550, S0_y1=250 *) GND #() \*  ( n_550_250 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="100000", S0_x1=450, S0_y1=140, S0_x2=510, S0_y2=140 *) R #(.R(Z0),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R2 ( n_450_140, n_510_140 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="11110", S0_x=50, S0_y=330 *) \.AC  #(.Type(log),.Start(1 MHz),.Stop(200 MHz),.Points(458),.Noise(no)) AC1 (  );

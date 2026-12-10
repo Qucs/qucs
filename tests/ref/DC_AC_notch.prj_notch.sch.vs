@@ -49,7 +49,7 @@
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="10", S0_x=340, S0_y=40 *) Eqn #(.Gain(dB(Out.v/In.v)),.Export(yes)) Eqn1 (  );
     (* qucs_mirrored=1, qucs_rotated=1, qucs_visible="100000", S0_x1=130, S0_y1=370, S0_x2=130, S0_y2=310 *) R #(.R(10k),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R1 ( n_130_370, n_130_310 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=40, S0_y1=250 *) GND #() \*  ( n_40_250 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="0000", S0_x1=40, S0_y1=190, S0_x2=40, S0_y2=250 *) Vac #(.U(1uV),.f(1 GHz),.Phase(0),.Theta(0)) V1 ( n_40_190, n_40_250 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="0000", S0_x1=40, S0_y1=190, S0_x2=40, S0_y2=250 *) Vac #(.U(1e-6),.f(1e9),.Phase(0),.Theta(0)) V1 ( n_40_190, n_40_250 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="11110", S0_x=190, S0_y=370 *) \.AC  #(.Type(log),.Start(5),.Stop(500),.Points(100),.Noise(no)) AC1 (  );
     (* S0_x1=420, S0_y1=280, S0_x2=430, S0_y2=280 *) net #() net1 ( n_420_280, n_430_280 );
     (* S0_x1=420, S0_y1=200, S0_x2=430, S0_y2=200 *) net #() net2 ( n_420_200, n_430_200 );

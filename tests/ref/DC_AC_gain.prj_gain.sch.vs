@@ -21,7 +21,7 @@
     wire n_360_220;
     wire n_130_80;
     wire n_210_80;
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=40, S0_y1=200, S0_x2=40, S0_y2=260 *) Vac #(.U(1 uV),.f(2 kHz),.Phase(0),.Theta(0)) V4 ( n_40_200, n_40_260 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=40, S0_y1=200, S0_x2=40, S0_y2=260 *) Vac #(.U(1e-6),.f(2e3),.Phase(0),.Theta(0)) V4 ( n_40_200, n_40_260 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=40, S0_y1=270 *) GND #() \*  ( n_40_270 );
     (* qucs_mirrored=0, qucs_rotated=2, qucs_visible="100000", S0_x1=290, S0_y1=310, S0_x2=230, S0_y2=310 *) R #(.R(50k),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R2 ( n_290_310, n_230_310 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=100, S0_y1=310 *) GND #() \*  ( n_100_310 );

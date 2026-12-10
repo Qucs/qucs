@@ -76,7 +76,7 @@
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=40, S0_y1=120 *) GND #() \*  ( n_40_120 );
     (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1", S0_x1=40, S0_y1=60, S0_x2=40, S0_y2=120 *) Vdc #(.U(6 V)) VCC ( n_40_60, n_40_120 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=-50, S0_y1=320 *) GND #() \*  ( n_m50_320 );
-    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=-50, S0_y1=260, S0_x2=-50, S0_y2=320 *) Vac #(.U(50u),.f(1 GHz),.Phase(0),.Theta(0)) V1 ( n_m50_260, n_m50_320 );
+    (* qucs_mirrored=0, qucs_rotated=1, qucs_visible="1000", S0_x1=-50, S0_y1=260, S0_x2=-50, S0_y2=320 *) Vac #(.U(50u),.f(1e9),.Phase(0),.Theta(0)) V1 ( n_m50_260, n_m50_320 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="0", S0_x1=-40, S0_y1=220, S0_x2=20, S0_y2=220 *) DCBlock #(.C(1 uF)) C1 ( n_m40_220, n_20_220 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="000000000", S0_x=-50, S0_y=380 *) \.DC  #(.Temp(26.85),.reltol(0.001),.abstol(1 pA),.vntol(1 uV),.saveOPs(no),.MaxIter(150),.saveAll(no),.convHelper(none),.Solver(CroutLU)) DC1 (  );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="11110", S0_x=-50, S0_y=450 *) \.AC  #(.Type(log),.Start(10k),.Stop(100G),.Points(100),.Noise(no)) AC1 (  );
