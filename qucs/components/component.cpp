@@ -34,6 +34,7 @@
 #include <QMessageBox>
 #include <QPainter>
 #include <QDebug>
+#include <QRegularExpression>
 
 /*!
  * \file component.cpp
@@ -1043,6 +1044,47 @@ void Schematic::saveComponent(QTextStream& s, Component /*const*/ * c) const
 
   s << ">";
 }
+namespace
+{
+QString legacyNumericVacValue(const QString& text, const QString& base_unit)
+{
+  static const QRegularExpression literal(
+      QStringLiteral(R"pattern(\A([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))(?:[eE]([+-]?[0-9]+))?[ \t]*([a-zA-Z]+)\z)pattern"));
+  const auto match = literal.match(text.trimmed());
+  if (!match.hasMatch()) return text;
+
+  const QString suffix = match.captured(3);
+  int shift = 0;
+  if (suffix != base_unit) {
+    if (suffix.size() != base_unit.size() + 1 || !suffix.endsWith(base_unit)) return text;
+    switch (suffix.at(0).toLatin1()) {
+      case 'T': shift = 12; break;
+      case 'G': shift = 9; break;
+      case 'M': shift = 6; break;
+      case 'k': shift = 3; break;
+      case 'c': shift = -2; break;
+      case 'm': shift = -3; break;
+      case 'u': shift = -6; break;
+      case 'n': shift = -9; break;
+      case 'p': shift = -12; break;
+      case 'f': shift = -15; break;
+      default: return text;
+    }
+  }
+
+  bool ok = true;
+  const int exponent = match.captured(2).isEmpty() ? 0 : match.captured(2).toInt(&ok);
+  if (!ok || exponent < -400 || exponent > 400) return text;
+
+  QString value = match.captured(1);
+  if (exponent + shift != 0) {
+    value += QStringLiteral("e") + QString::number(exponent + shift);
+  }
+  value.toDouble(&ok);
+  return ok ? value : text;
+}
+} // namespace
+
 // -------------------------------------------------------
 // FIXME: must be Component* SchematicParser::loadComponent(Stream&, Component*);
 bool Schematic::loadComponent(const QString& _s, const std::shared_ptr<Component> &c) const
@@ -1058,6 +1100,7 @@ bool Schematic::loadComponent(const QString& _s, const std::shared_ptr<Component
   }
   s = s.mid(1, s.length()-2);   // cut off start and end character
 
+  const bool isVac = s.section(' ',0,0) == QStringLiteral("Vac");
   QString label=s.section(' ',1,1);
   c->setName(label);
 
@@ -1237,6 +1280,12 @@ bool Schematic::loadComponent(const QString& _s, const std::shared_ptr<Component
     }else if(Model == "Lib"){
       trace1("Lib??", c->Props.size());
     }else{
+    }
+    // Legacy Vac literals can carry units, while Verilog parameters require numbers.
+    if (isVac && p1->Name == QStringLiteral("U")) {
+      n = legacyNumericVacValue(n, QStringLiteral("V"));
+    } else if (isVac && p1->Name == QStringLiteral("f")) {
+      n = legacyNumericVacValue(n, QStringLiteral("Hz"));
     }
     p1->Value = n;
 
