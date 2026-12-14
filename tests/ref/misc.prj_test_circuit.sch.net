@@ -3,7 +3,7 @@
 .Def:short_circuit _net0 _net0
 .Def:End
 
-Vdc:V1 in gnd U="1 V"
-R:R1 out gnd R="50 Ohm" Temp="26.85" Tc1="0.0" Tc2="0.0" Tnom="26.85"
-.DC:DC1 Temp="26.85" reltol="0.001" abstol="1 pA" vntol="1 uV" saveOPs="no" MaxIter="150" saveAll="no" convHelper="none" Solver="CroutLU"
+Vdc:V1 in gnd U="1"
+R:R1 out gnd R="50" Temp="26.85" Tc1="0.0" Tc2="0.0" Tnom="26.85"
+.DC:DC1 Temp="26.85" reltol="0.001" abstol="1e-12" vntol="1e-6" saveOPs="no" MaxIter="150" saveAll="no" convHelper="none" Solver="CroutLU"
 Sub:SC1 out in Type="short_circuit"

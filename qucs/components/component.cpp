@@ -16,6 +16,7 @@
  ***************************************************************************/
 #include <stdlib.h>
 #include <cmath>
+#include <limits>
 
 #include "componentdialog.h"
 #include "components.h"
@@ -1043,6 +1044,116 @@ void Schematic::saveComponent(QTextStream& s, Component /*const*/ * c) const
 
   s << ">";
 }
+namespace
+{
+struct LegacyQuantity
+{
+  QString mantissa;
+  int exponent = 0;
+  double number = 0.0;
+  QString unit;
+};
+
+LegacyQuantity parseLegacyQuantity(const QString& text)
+{
+  const QString literal = text.trimmed();
+  int unit_start = literal.size();
+  while (unit_start > 0) {
+    const auto ch = literal.at(unit_start - 1);
+    if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z'))) break;
+    --unit_start;
+  }
+  if (unit_start == 0 || unit_start == literal.size()) return {};
+
+  const QString number = literal.left(unit_start).trimmed();
+  for (const auto ch : number) {
+    if (!((ch >= '0' && ch <= '9') || ch == '+' || ch == '-' ||
+          ch == '.' || ch == 'e' || ch == 'E')) return {};
+  }
+
+  const int marker = number.indexOf('e', 0, Qt::CaseInsensitive);
+  bool ok = true;
+  const int exponent = marker < 0 ? 0 : number.mid(marker + 1).toInt(&ok);
+  if (!ok || exponent < -400 || exponent > 400) return {};
+
+  const QString mantissa = marker < 0 ? number : number.left(marker);
+  const double parsed = number.toDouble(&ok);
+  if (!ok) return {};
+  return {mantissa, exponent, parsed, literal.mid(unit_start)};
+}
+
+struct LegacyPrefix
+{
+  int power;
+  double factor;
+};
+
+LegacyPrefix legacyUnitPrefix(QChar prefix)
+{
+  switch (prefix.toLatin1()) {
+    case 'T': return {12, 1e12};
+    case 'G': return {9, 1e9};
+    case 'M': return {6, 1e6};
+    case 'k': return {3, 1e3};
+    case 'c': return {-2, 1e-2};
+    case 'm': return {-3, 1e-3};
+    case 'u': return {-6, 1e-6};
+    case 'n': return {-9, 1e-9};
+    case 'p': return {-12, 1e-12};
+    case 'f': return {-15, 1e-15};
+    default: return {0, 1.0};
+  }
+}
+
+QString declaredLegacyUnit(const QString& model, const qucs::Property& property)
+{
+  // These sources declare their first time as a unitless zero.
+  if (property.Name == "T1" &&
+      (model == "Vpulse" || model == "Ipulse" || model == "Vexp" || model == "Iexp")) {
+    return QStringLiteral("s");
+  }
+
+  const auto quantity = parseLegacyQuantity(property.Value);
+  if (quantity.unit.isEmpty()) return {};
+  const QString units[] = {QStringLiteral("Ohm"), QStringLiteral("Hz"),
+                           QStringLiteral("F"), QStringLiteral("H"), QStringLiteral("V"),
+                           QStringLiteral("A"), QStringLiteral("s"), QStringLiteral("W")};
+  for (const auto& unit : units) {
+    if (quantity.unit == unit || (quantity.unit.size() == unit.size() + 1 &&
+                                  quantity.unit.endsWith(unit) &&
+                                  legacyUnitPrefix(quantity.unit.front()).power != 0)) return unit;
+  }
+  return {};
+}
+
+QString normalizeLegacyQuantity(const QString& text, const QString& unit)
+{
+  const auto quantity = parseLegacyQuantity(text);
+  if (quantity.mantissa.isEmpty()) return text;
+  LegacyPrefix prefix{0, 1.0};
+  if (quantity.unit != unit) {
+    if (quantity.unit.size() != unit.size() + 1 || !quantity.unit.endsWith(unit)) return text;
+    prefix = legacyUnitPrefix(quantity.unit.front());
+    if (prefix.power == 0) return text;
+  }
+  const int power = quantity.exponent + prefix.power;
+  const double legacy = quantity.number * prefix.factor;
+  if (!std::isfinite(legacy)) return text;
+
+  QString value = quantity.mantissa;
+  const int digits = value.startsWith('+') || value.startsWith('-') ? 1 : 0;
+  if (value.at(digits) == '.') value.insert(digits, '0');
+  if (value.endsWith('.')) value += '0';
+  if (power != 0) value += QStringLiteral("e") + QString::number(power);
+  bool ok = false;
+  const double normalized = value.toDouble(&ok);
+  if (!ok) return text;
+  if (normalized == legacy) return value;
+  // Preserve the legacy multiplication rounding when changing the spelling.
+  return QString::number(legacy, 'g', std::numeric_limits<double>::max_digits10);
+}
+} // namespace
+
 // -------------------------------------------------------
 // FIXME: must be Component* SchematicParser::loadComponent(Stream&, Component*);
 bool Schematic::loadComponent(const QString& _s, const std::shared_ptr<Component> &c) const
@@ -1058,6 +1169,7 @@ bool Schematic::loadComponent(const QString& _s, const std::shared_ptr<Component
   }
   s = s.mid(1, s.length()-2);   // cut off start and end character
 
+  const QString legacy_model = s.section(' ', 0, 0);
   QString label=s.section(' ',1,1);
   c->setName(label);
 
@@ -1238,6 +1350,9 @@ bool Schematic::loadComponent(const QString& _s, const std::shared_ptr<Component
       trace1("Lib??", c->Props.size());
     }else{
     }
+    // Convert legacy quantities only for properties with a matching unit.
+    const QString unit = declaredLegacyUnit(legacy_model, *p1);
+    if (!unit.isEmpty()) n = normalizeLegacyQuantity(n, unit);
     p1->Value = n;
 
     n  = s.section('"',z,z);    // display

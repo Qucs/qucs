@@ -37,7 +37,7 @@
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=90, S0_y1=250 *) GND #() \*  ( n_90_250 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=60, S0_y1=170 *) GND #() \*  ( n_60_170 );
     (* qucs_mirrored=0, qucs_rotated=3, qucs_visible="1", S0_x1=60, S0_y1=170, S0_x2=60, S0_y2=110 *) Vdc #(.U(Vin)) VIN1 ( n_60_170, n_60_110 );
-    (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="000000000", S0_x=50, S0_y=320 *) \.DC  #(.Temp(26.85),.reltol(0.001),.abstol(1 pA),.vntol(1 pV),.saveOPs(no),.MaxIter(150),.saveAll(no),.convHelper(none),.Solver(CroutLU)) DC1 (  );
+    (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="000000000", S0_x=50, S0_y=320 *) \.DC  #(.Temp(26.85),.reltol(0.001),.abstol(1e-12),.vntol(1e-12),.saveOPs(no),.MaxIter(150),.saveAll(no),.convHelper(none),.Solver(CroutLU)) DC1 (  );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="10", S0_x=70, S0_y=390 *) Eqn #(.Out(out1.V-out2.V),.Export(yes)) Eqn1 (  );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="110001", S0_x=430, S0_y=140 *) \.SW  #(.Sim(SW2),.Type(list),.Symbol(Re),.Symbol(0),.Values(0),.Points([0;10;30;80])) SW1 (  );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="111111", S0_x=440, S0_y=290 *) \.SW  #(.Sim(DC1),.Type(lin),.Start(Vin),.Stop(-100m),.Points(+100m),.Points(101)) SW2 (  );

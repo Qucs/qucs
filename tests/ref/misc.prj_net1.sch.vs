@@ -8,8 +8,8 @@
     wire n_260_30;
     wire n_130_200;
     wire n_180_200;
-    (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="100000", S0_x1=70, S0_y1=170, S0_x2=130, S0_y2=170 *) R #(.R(50 Ohm),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R1 ( n_70_170, n_130_170 );
-    (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="100000", S0_x1=320, S0_y1=170, S0_x2=380, S0_y2=170 *) R #(.R(50 Ohm),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R2 ( n_320_170, n_380_170 );
+    (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="100000", S0_x1=70, S0_y1=170, S0_x2=130, S0_y2=170 *) R #(.R(50),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R1 ( n_70_170, n_130_170 );
+    (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="100000", S0_x1=320, S0_y1=170, S0_x2=380, S0_y2=170 *) R #(.R(50),.Temp(26.85),.Tc1(0.0),.Tc2(0.0),.Tnom(26.85)) R2 ( n_320_170, n_380_170 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=380, S0_y1=170 *) GND #() \*  ( n_380_170 );
     (* qucs_mirrored=0, qucs_rotated=0, qucs_visible="", S0_x1=0, S0_y1=170 *) GND #() \*  ( n_0_170 );
     (* S0_x1=320, S0_y1=30, S0_x2=320, S0_y2=170, S0_qucs_x=350, S0_qucs_y=40, S0_qucs_delta=38 *) net #() AAAA ( n_320_30, n_320_170, AAAA );
