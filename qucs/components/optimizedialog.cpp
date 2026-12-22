@@ -21,6 +21,7 @@
 # include <config.h>
 #endif
 
+#include "platform.h"
 #include "qucs.h"
 #include "optimizedialog.h"
 #include "opt_sim.h"

@@ -18,6 +18,7 @@
 #ifndef WIRELABEL_H
 #define WIRELABEL_H
 
+#include "platform.h"
 #include "element.h"
 #include "viewpainter.h"
 

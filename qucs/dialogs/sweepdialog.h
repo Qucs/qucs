@@ -25,6 +25,7 @@
 #include <QSpinBox>
 #include <QGridLayout>
 
+#include "platform.h"
 #include "node.h"
 
 class Graph;

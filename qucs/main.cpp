@@ -19,6 +19,7 @@
  * \brief Implementation of the main application.
  */
 
+#include "platform.h"
 #include "qucs_functions.h"
 
 // void attach(const char*); not yet.

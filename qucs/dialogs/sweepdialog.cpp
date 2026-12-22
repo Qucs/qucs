@@ -14,6 +14,7 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
+#include "platform.h"
 #include "sweepdialog.h"
 #include "schematic.h"
 #include "qucs.h"
@@ -48,7 +49,7 @@ QString mySpinBox::textFromValue(int Val) const
 {
   if (Values == NULL) return "";
 
-  qDebug() << "Values + Val" << *(Values+Val) << Qt::endl;
+  qDebug() << "Values + Val" << *(Values+Val) ;
   return QString::number(*(Values+Val));
 }
 

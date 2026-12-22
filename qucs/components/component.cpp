@@ -18,6 +18,7 @@
 #include <cmath>
 #include <limits>
 
+#include "platform.h"
 #include "componentdialog.h"
 #include "components.h"
 #include "node.h"

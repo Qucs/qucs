@@ -18,11 +18,11 @@
 #ifndef MODULE_H
 #define MODULE_H
 
+#include "platform.h"
 #include <QList>
 #include <QHash>
 #include <QMap>
 
-#include <memory>
 
 class Element;
 class Painting;

@@ -18,6 +18,7 @@
 #ifndef MOUSEACTIONS_H
 #define MOUSEACTIONS_H
 
+#include "platform.h"
 #include "element.h"
 #include <QVector>
 

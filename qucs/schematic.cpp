@@ -42,6 +42,7 @@
 #include <QScrollBar>
 #include <QMimeData>
 
+#include "platform.h"
 #include "qucs.h"
 #include "schematic.h"
 #include "node.h"
@@ -1561,7 +1562,7 @@ int Schematic::adjustPortNumbers()
       VInfo = VHDL_File_Info (Name, true);
 
     if (!VInfo.PortNames.isEmpty())
-      Names = VInfo.PortNames.split(",", Qt::SkipEmptyParts);
+      Names = VInfo.PortNames.split(",", QUCS_SKIP_EMPTY_PARTS);
 
     for(auto pp = SymbolPaints.begin(); pp != SymbolPaints.end(); ++pp)
       if(pp->Name == ".ID ") {
@@ -1569,11 +1570,11 @@ int Schematic::adjustPortNumbers()
         id.Prefix = VInfo.EntityName.toUpper();
         id.Parameter.clear();
 	if (!VInfo.GenNames.isEmpty())
-          GNames = VInfo.GenNames.split(",", Qt::SkipEmptyParts);
+          GNames = VInfo.GenNames.split(",", QUCS_SKIP_EMPTY_PARTS);
 	if (!VInfo.GenTypes.isEmpty())
-          GTypes = VInfo.GenTypes.split(",", Qt::SkipEmptyParts);
+          GTypes = VInfo.GenTypes.split(",", QUCS_SKIP_EMPTY_PARTS);
 	if (!VInfo.GenDefs.isEmpty())
-          GDefs = VInfo.GenDefs.split(",", Qt::SkipEmptyParts);;
+          GDefs = VInfo.GenDefs.split(",", QUCS_SKIP_EMPTY_PARTS);;
 	for(Number = 1, it = GNames.begin(); it != GNames.end(); ++it) {
           id.Parameter.append(new SubParameter(
  	    true,
@@ -1622,7 +1623,7 @@ int Schematic::adjustPortNumbers()
     else
       VInfo = Verilog_File_Info (Name, true);
     if (!VInfo.PortNames.isEmpty())
-      Names = VInfo.PortNames.split(",", Qt::SkipEmptyParts);
+      Names = VInfo.PortNames.split(",", QUCS_SKIP_EMPTY_PARTS);
 
     for(auto pp = SymbolPaints.begin(); pp != SymbolPaints.end(); ++pp)
       if(pp->Name == ".ID ") {
@@ -1670,7 +1671,7 @@ int Schematic::adjustPortNumbers()
       VInfo = VerilogA_File_Info (Name, true);
 
     if (!VInfo.PortNames.isEmpty())
-      Names = VInfo.PortNames.split(",", Qt::SkipEmptyParts);
+      Names = VInfo.PortNames.split(",", QUCS_SKIP_EMPTY_PARTS);
 
     for(auto pp = SymbolPaints.begin(); pp != SymbolPaints.end(); ++pp)
       if(pp->Name == ".ID ") {
@@ -2070,7 +2071,11 @@ void Schematic::wheelEvent(QWheelEvent *Event)
       // zoom factor scaled according to the wheel delta, to accomodate
       //  values different from 60 (slower or faster zoom)
       float Scaling = pow(1.1, delta/60.0);
-      zoom(Scaling, QPoint(Event->position().x(), Event->position().y()));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+      zoom(Scaling, Event->position().toPoint());
+#else
+      zoom(Scaling, Event->pos());
+#endif
 
   }
   // ...................................................................

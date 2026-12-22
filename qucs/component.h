@@ -17,6 +17,7 @@
 #ifndef QUCS_COMPONENT
 #define QUCS_COMPONENT
 
+#include "platform.h"
 #include "element.h"
 #include "trace.h"
 

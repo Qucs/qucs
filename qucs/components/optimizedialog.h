@@ -18,7 +18,7 @@
 #ifndef OPTIMIZEDIALOG_H
 #define OPTIMIZEDIALOG_H
 
-#include <memory>
+#include "platform.h"
 
 #include <QDialog>
 #include <QRegExp>
