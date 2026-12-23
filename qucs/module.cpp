@@ -20,6 +20,7 @@
 #include <QList>
 #include <QDebug>
 
+#include "platform.h"
 #include "element.h"
 #include "components/component.h"
 #include "components/components.h"

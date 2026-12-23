@@ -18,6 +18,7 @@
 #ifndef LABELDIALOG_H
 #define LABELDIALOG_H
 
+#include "platform.h"
 #include <QDialog>
 #include <QRegExp>
 #include <QGridLayout>

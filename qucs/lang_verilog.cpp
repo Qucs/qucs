@@ -5,6 +5,7 @@
 #endif
 #include <iostream>
 
+#include "platform.h"
 #include "ap.h"
 #include "qucs.h"
 #include "node.h"

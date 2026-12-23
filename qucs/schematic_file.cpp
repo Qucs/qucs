@@ -31,6 +31,7 @@
 #include <QProcess>
 #include <QDebug>
 
+#include "platform.h"
 #include "qucs.h"
 #include "node.h"
 #include "schematic.h"

@@ -14,6 +14,7 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
+#include "platform.h"
 #include "node.h"
 
 #include "viewpainter.h"

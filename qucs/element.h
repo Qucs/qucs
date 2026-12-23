@@ -37,6 +37,7 @@
 #ifndef ELEMENT_H
 #define ELEMENT_H
 
+#include "platform.h"
 #include <QPen>
 #include <QBrush>
 

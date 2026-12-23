@@ -43,6 +43,7 @@
 #include <QVariant>
 #include <QDebug>
 
+#include "platform.h"
 #include "qucs.h"
 #include "qucsdoc.h"
 #include "textdoc.h"
@@ -2950,7 +2951,7 @@ bool loadSettings()
 
     if(settings.contains("ShowDescription")) QucsSettings.ShowDescriptionProjectTree = settings.value("ShowDescription").toBool();
 
-    QucsSettings.RecentDocs = settings.value("RecentDocs").toString().split("*",Qt::SkipEmptyParts);
+    QucsSettings.RecentDocs = settings.value("RecentDocs").toString().split("*", QUCS_SKIP_EMPTY_PARTS);
     QucsSettings.numRecentDocs = QucsSettings.RecentDocs.count();
 
 

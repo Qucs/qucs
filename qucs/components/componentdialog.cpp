@@ -15,6 +15,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include "platform.h"
 #include "componentdialog.h"
 #include "qucs.h"
 #include "schematic.h"

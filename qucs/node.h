@@ -18,6 +18,7 @@
 #ifndef NODE_H
 #define NODE_H
 
+#include "platform.h"
 #include "element.h"
 
 class ViewPainter;

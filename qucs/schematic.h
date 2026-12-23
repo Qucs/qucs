@@ -27,6 +27,7 @@
 #  define prechecked_cast dynamic_cast
 #endif
 
+#include "platform.h"
 #include "wire.h"
 #include "node.h"
 #include "qucsdoc.h"

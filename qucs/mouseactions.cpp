@@ -16,6 +16,7 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
+#include "platform.h"
 #include "qucs.h"
 #include "node.h"
 #include "schematic.h"

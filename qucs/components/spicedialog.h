@@ -18,6 +18,7 @@
 #ifndef SPICEDIALOG_H
 #define SPICEDIALOG_H
 
+#include "platform.h"
 #include <QDialog>
 #include <QRegExp>
 

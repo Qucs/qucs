@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <limits.h>
 
+#include "platform.h"
 #include "schematic.h"
 #include <QDebug>
 

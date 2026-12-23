@@ -10,8 +10,8 @@
 #ifndef SHARED_OBJECT_LIST_H
 #define SHARED_OBJECT_LIST_H
 
+#include "platform.h"
 #include <list>
-#include <memory>
 #include <iterator>
 
 /**

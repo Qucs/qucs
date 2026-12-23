@@ -21,7 +21,18 @@
 #ifndef PLATFORM_H_INCLUDED
 #define PLATFORM_H_INCLUDED
 
+#include <list>
+#include <memory>
 #include <string>
+#include <vector>
+
+#include <QtGlobal>
+
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+#define QUCS_SKIP_EMPTY_PARTS Qt::SkipEmptyParts
+#else
+#define QUCS_SKIP_EMPTY_PARTS QString::SkipEmptyParts
+#endif
 /*--------------------------------------------------------------------------*/
 /* autoconf stuff */
 #ifdef HAVE_CONFIG_H

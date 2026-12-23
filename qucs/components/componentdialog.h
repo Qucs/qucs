@@ -18,6 +18,7 @@
 #ifndef COMPONENTDIALOG_H
 #define COMPONENTDIALOG_H
 
+#include "platform.h"
 #include "component.h"
 
 #include <QDialog>
